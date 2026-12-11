@@ -1,7 +1,7 @@
 import java.util.Scanner;
 public class PadelBay {
     
-    static Scanner sc = new Scanner(System.in); //
+    static Scanner sc = new Scanner(System.in);
 
     static final int COURTS = 4;
     static final int OPEN_HOUR = 16;
