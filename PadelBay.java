@@ -9,7 +9,7 @@ public class PadelBay {
     static final int PRICE_PER_HOUR = 400;
     static final int LOW_STOCK = 3;
     
-    static String[] DAYS = {"Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"};
+    static String[] DAYS = {"Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday"};
     static int[] DAYS_IN_MONTHS = {31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
     
     static User[] users = {
@@ -34,7 +34,7 @@ public class PadelBay {
         System.out.println("===== Welcome to Padel Bay =====");
         int choice;
         do{
-            System.out.println("\n 1. Log in");
+            System.out.println("\n1. Log in");
             System.out.println("2. Exit");
             choice = readInt("Choice: ", 1, 2);
 
@@ -50,7 +50,7 @@ public class PadelBay {
             }
         }
         while (choice != 2);
-        System.out.print("Goodbye!");
+        System.out.println("Goodbye!");
     }
 
 // LOGIN
@@ -79,7 +79,7 @@ public class PadelBay {
         }
 
         if (user != null)
-            user. recordFailure();
+            user.recordFailure();
         System.out.println("Invalid User or Password.");
         if (user != null && user.isLocked()) 
             System.out.println("Too many failed attempts. The account is now locked.");
@@ -194,16 +194,16 @@ static void ownerMenu() {
             if (bookings[i].getDay() == day)
                 taken[bookings[i].getCourt() - 1][bookings[i].getHour() - OPEN_HOUR] = true;
         
-        System.out.println("\n" + DAYS [day - 1] + " (X = Booked, - = Free");
-        System.out.print("Hour: ");
+        System.out.println("\n" + DAYS [day - 1] + " (X = Booked, - = Free)");
+        System.out.print("Hour:   ");
         for (int h = OPEN_HOUR; h < CLOSE_HOUR; h++)
             System.out.print(" " + h);
         System.out.println();
         for (int c = 0; c < taken.length; c++) {
             System.out.print("Court " + (c + 1) + ":");
             for (int h = 0; h < taken[c].length; h++) {
-                if (taken[c][h]) System.out.print(" X");
-                else System.out.print(" -");
+                if (taken[c][h]) System.out.print("  X");
+                else System.out.print("  -");
             }
             System.out.println(); 
         }
@@ -249,7 +249,7 @@ static void ownerMenu() {
         System.out.println("Costs: " + costs + " EGP");
         System.out.println("Net Profit: " + profit + " EGP");
         if (profit < 0)
-            System.out.println("Warining: This week is running at a loss.");
+            System.out.println("Warning: This week is running at a loss.");
     }
 
     static int countBookedHours(int i) {
@@ -276,7 +276,7 @@ static void ownerMenu() {
     static void showInventory() {
         System.out.println("\nEquipment inventory:");
         for (int i = 0; i < products.length; i++) {
-            System.out.print((i + 1) + ". " + products[i] + ": " + stock[i] + "left");
+            System.out.print((i + 1) + ". " + products[i] + ": " + stock[i] + " left");
             if (stock[i] <= LOW_STOCK)
                 System.out.print("  <-- NEEDS RENEWAL");
             System.out.println();
@@ -293,7 +293,7 @@ static void ownerMenu() {
     }
     static void postTournament() {
         if (tournamentCount == tournaments.length) {
-            System.out.println("Sorry, no more tournments can be added. ");
+            System.out.println("Sorry, no more tournaments can be added. ");
             return;
         }
         String name = readText("Tournament name: ");
